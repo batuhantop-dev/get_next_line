@@ -1,6 +1,8 @@
 #include "get_next_line.h"
 
 char *read_to_stock(int fd, char *stock)
+//dosyayı buffer size parçaları halinde okuyup ilk \n karakterini görene kadar
+// bu parçaları uç uca ekleyerek güvenli bir bütün oluşturuyor
 {
 	char	*buffer;
 	int		read_bytes;
@@ -13,7 +15,7 @@ char *read_to_stock(int fd, char *stock)
 	// Depoda '\n' yoksa ve okuma bitmediyse döngüye devam et
 	while (!ft_strchr(stock, '\n' ) && read_bytes != 0)
 	{
-		read_bytes = read(fd, buffer, BUFFER_SIZE) // BUFFER_SIZE kadar fd den oku buffer a yaz
+		read_bytes = read(fd, buffer, BUFFER_SIZE); // BUFFER_SIZE kadar fd den oku buffer a yaz
 		if (read_bytes == -1) // Okuma hatası varsa
 		{
 			free(buffer);
@@ -23,6 +25,7 @@ char *read_to_stock(int fd, char *stock)
 		buffer[read_bytes] = '\0'; // Okunan veriyi stringe çevir nasıl yapıyor
 		// read byte byte okur ve string mtring anlamaz souna null koyarak onun string olduğunu anlarız
 		stock = ft_strjoin(stock, buffer); // okunanı depoya ekle
+		// depo boşsa str joine eklenen komut 1 satır ekle null satırı
 	}
 	free(buffer);
 	return (stock);
@@ -90,7 +93,7 @@ char	*clean_stock(char *stock)
 		free(stock);
 		return (NULL);
 	}
-	i++ // \n den sonraki karakterden başlayarak kalan verileri yeni depoya kopyala
+	i++; // \n den sonraki karakterden başlayarak kalan verileri yeni depoya kopyala
 	j = 0;
 	// en sonda da geriye kalan herşeyi yeni stock a kopyala
 	while (stock[i] != '\0')
